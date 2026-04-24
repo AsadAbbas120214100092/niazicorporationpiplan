@@ -1,0 +1,247 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نیازی کارپوریشن پپلاں - مینجمنٹ سسٹم</title>
+    <style>
+        :root { --primary: #1a252f; --accent: #27ae60; --blue: #2980b9; --red: #c0392b; --gold: #f1c40f; }
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #ebedef; margin: 0; padding: 10px; text-align: right; }
+        
+        /* ہیڈر اور لوگو اسٹائل */
+        .header { background: var(--primary); color: white; padding: 20px; border-radius: 10px 10px 0 0; display: flex; align-items: center; justify-content: space-between; border-bottom: 4px solid var(--gold); }
+        .logo-circle { width: 60px; height: 60px; background: var(--gold); color: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: bold; border: 2px solid white; }
+        .shop-info h1 { margin: 0; font-size: 28px; letter-spacing: 1px; }
+        .director-name { font-size: 14px; color: var(--gold); margin-top: 5px; }
+
+        .container { max-width: 1200px; margin: auto; background: white; padding: 20px; border-radius: 0 0 10px 10px; box-shadow: 0 5px 20px rgba(0,0,0,0.2); }
+        h2 { color: var(--primary); border-right: 5px solid var(--accent); padding-right: 10px; margin-top: 30px; font-size: 20px; }
+        
+        .summary-box { display: flex; gap: 15px; margin-bottom: 25px; margin-top: 10px; }
+        .card { flex: 1; padding: 20px; border-radius: 8px; color: white; text-align: center; box-shadow: inset 0 0 10px rgba(0,0,0,0.1); }
+        .bg-income { background: var(--accent); }
+        .bg-expense { background: var(--red); }
+        .card h3 { margin: 0; font-size: 16px; opacity: 0.9; }
+        .card p { margin: 5px 0 0; font-size: 24px; font-weight: bold; }
+
+        .form-group { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; background: #f8f9fa; padding: 20px; border-radius: 8px; border: 1px solid #dee2e6; margin-bottom: 20px; }
+        input, select { padding: 12px; border: 1px solid #ccc; border-radius: 5px; outline: none; transition: 0.3s; }
+        input:focus { border-color: var(--blue); box-shadow: 0 0 5px rgba(41,128,185,0.3); }
+        
+        button { padding: 10px 15px; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; transition: 0.2s; }
+        .btn-add { background: var(--primary); }
+        .btn-pay { background: var(--accent); }
+        .btn-download { background: var(--blue); }
+        .btn-del { background: #7f8c8d; }
+        button:hover { opacity: 0.8; transform: translateY(-1px); }
+
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; overflow: hidden; border-radius: 8px; }
+        th, td { border: 1px solid #eee; padding: 12px; text-align: center; }
+        th { background: #f2f4f6; color: var(--primary); font-weight: bold; }
+        tr:hover { background: #f9f9f9; }
+
+        .footer-credit { text-align: center; margin-top: 30px; font-size: 12px; color: #7f8c8d; border-top: 1px solid #eee; padding-top: 10px; }
+    </style>
+</head>
+<body>
+
+<div class="container" style="padding: 0;">
+    <div class="header">
+        <div style="display: flex; align-items: center; gap: 15px;">
+            <div class="logo-circle">NC</div>
+            <div class="shop-info">
+                <h1>نیازی کارپوریشن پپلاں</h1>
+                <div class="director-name"> عمران خان نیازی</div>
+            </div>
+        </div>
+        <button class="btn-download" onclick="downloadFullBackup()">💾 کل بیک اپ (Excel)</button>
+    </div>
+
+    <div style="padding: 20px;">
+        <div class="summary-box">
+            <div class="card bg-income">
+                <h3>کل وصول شدہ رقم</h3>
+                <p>Rs. <span id="totalIncomeText">0</span></p>
+            </div>
+            <div class="card bg-expense">
+                <h3>کل دکان اخراجات</h3>
+                <p>Rs. <span id="totalExpenseText">0</span></p>
+            </div>
+        </div>
+
+        <h2>📦 نیا کسٹمر / نئی انٹری</h2>
+        <div class="form-group">
+            <input type="text" id="custName" placeholder="کسٹمر کا نام">
+            <input type="text" id="custPhone" placeholder="فون نمبر">
+            <input type="text" id="item" placeholder="چیز کا نام">
+            <input type="number" id="totalPrice" placeholder="کل قیمت">
+            <input type="number" id="advance" placeholder="ایڈوانس">
+            <input type="number" id="installments" placeholder="اقساط (مہینے)">
+            <button class="btn-add" onclick="addCustomer()">+ ڈیٹا محفوظ کریں</button>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>کسٹمر تفصیل</th>
+                    <th>آئٹم</th>
+                    <th>کل قیمت</th>
+                    <th>وصول شدہ</th>
+                    <th>بقیہ رقم</th>
+                    <th>ماہانہ قسط</th>
+                    <th>ایکشن</th>
+                </tr>
+            </thead>
+            <tbody id="customerTable"></tbody>
+        </table>
+
+        <h2>📝 روزنامچہ (ڈیلی خرچہ و آمدنی)</h2>
+        <div class="form-group">
+            <input type="date" id="diaryDate">
+            <input type="text" id="diaryDesc" placeholder="تفصیل (بجلی بل، کرایہ وغیرہ)">
+            <select id="diaryType">
+                <option value="expense">خرچہ (Expense)</option>
+                <option value="income">آمدنی (Income)</option>
+            </select>
+            <input type="number" id="diaryAmount" placeholder="رقم">
+            <button class="btn-add" style="background:var(--red)" onclick="addDiaryEntry()">روزنامچہ میں درج کریں</button>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>تاریخ</th>
+                    <th>تفصیل</th>
+                    <th>قسم</th>
+                    <th>رقم</th>
+                    <th>حذف</th>
+                </tr>
+            </thead>
+            <tbody id="diaryTable"></tbody>
+        </table>
+
+        <div class="footer-credit">
+            سسٹم ڈیزائن برائے نیازی کارپوریشن پپلاں | تمام حقوق محفوظ ہیں
+        </div>
+    </div>
+</div>
+
+<script>
+    let customers = JSON.parse(localStorage.getItem('niazi_corp_cust')) || [];
+    let diary = JSON.parse(localStorage.getItem('niazi_corp_diary')) || [];
+
+    function addCustomer() {
+        const name = document.getElementById('custName').value;
+        const phone = document.getElementById('custPhone').value;
+        const item = document.getElementById('item').value;
+        const total = parseFloat(document.getElementById('totalPrice').value);
+        const adv = parseFloat(document.getElementById('advance').value || 0);
+        const months = parseInt(document.getElementById('installments').value);
+
+        if(!name || !total || !phone) { alert("براہ کرم ضروری معلومات درج کریں"); return; }
+        
+        const customer = { id: Date.now(), name, phone, item, total, received: adv, monthly: ((total-adv)/months).toFixed(0), status: 'active', date: new Date().toLocaleDateString() };
+        customers.push(customer);
+        
+        if(adv > 0) {
+            diary.push({ id: Date.now()+1, date: new Date().toISOString().split('T')[0], desc: `ایڈوانس وصولی: ${name}`, type: 'income', amount: adv });
+        }
+        saveData();
+        clearForm();
+    }
+
+    function receivePayment(id) {
+        const amount = parseFloat(prompt("وصول کی گئی رقم درج کریں:"));
+        if (!amount || isNaN(amount)) return;
+        const index = customers.findIndex(c => c.id === id);
+        customers[index].received += amount;
+        
+        diary.push({ id: Date.now(), date: new Date().toISOString().split('T')[0], desc: `قسط وصولی: ${customers[index].name}`, type: 'income', amount: amount });
+        if (customers[index].received >= customers[index].total) customers[index].status = 'completed';
+        
+        saveData();
+        sendSMS(customers[index], amount);
+    }
+
+    function sendSMS(cust, lastAmount) {
+        const msg = `محترم جناب ${cust.name}! نیازی کارپوریشن پپلاں کی جانب سے آپ کی قسط مبلغ ${lastAmount} روپے وصول پا لی گئی ہے۔ شکریہ!`;
+        const url = `sms:${cust.phone}?body=${encodeURIComponent(msg)}`;
+        window.location.href = url;
+    }
+
+    function downloadCustomerFile(id) {
+        const c = customers.find(cust => cust.id === id);
+        const content = `نیازی کارپوریشن پپلاں\n------------------\nکسٹمر ریکارڈ\nنام: ${c.name}\nآئٹم: ${c.item}\nکل قیمت: ${c.total}\nوصول شدہ: ${c.received}\nبقیہ: ${c.total - c.received}\n\nڈائریکٹر: عمران خان نیازی`;
+        const blob = new Blob([content], { type: 'text/plain' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = `${c.name}_Record.txt`;
+        link.click();
+    }
+
+    function addDiaryEntry() {
+        const date = document.getElementById('diaryDate').value;
+        const desc = document.getElementById('diaryDesc').value;
+        const type = document.getElementById('diaryType').value;
+        const amount = parseFloat(document.getElementById('diaryAmount').value);
+        if(!date || !desc || !amount) return;
+        diary.push({ id: Date.now(), date, desc, type, amount });
+        saveData();
+    }
+
+    function downloadFullBackup() {
+        let csv = 'Name,Phone,Item,Total,Received,Balance\n';
+        customers.forEach(c => { csv += `${c.name},${c.phone},${c.item},${c.total},${c.received},${c.total-c.received}\n`; });
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = "Niazi_Corp_Backup.csv";
+        link.click();
+    }
+
+    function saveData() {
+        localStorage.setItem('niazi_corp_cust', JSON.stringify(customers));
+        localStorage.setItem('niazi_corp_diary', JSON.stringify(diary));
+        renderAll();
+    }
+
+    function renderAll() {
+        const cTable = document.getElementById('customerTable');
+        cTable.innerHTML = '';
+        customers.filter(c => c.status === 'active').forEach(c => {
+            cTable.innerHTML += `<tr>
+                <td style="text-align:right"><b>${c.name}</b><br><small>${c.phone}</small></td>
+                <td>${c.item}</td>
+                <td>${c.total}</td>
+                <td style="color:green">${c.received}</td>
+                <td style="color:red; font-weight:bold;">${c.total - c.received}</td>
+                <td>${c.monthly}</td>
+                <td>
+                    <button class="btn-pay" onclick="receivePayment(${c.id})">قسط</button>
+                    <button class="btn-download" style="padding:5px" onclick="downloadCustomerFile(${c.id})">📄</button>
+                    <button onclick="deleteCustomer(${c.id})" style="background:none; color:red; cursor:pointer; border:none;">حذف</button>
+                </td>
+            </tr>`;
+        });
+
+        const dTable = document.getElementById('diaryTable');
+        let totalInc = 0, totalExp = 0;
+        dTable.innerHTML = '';
+        diary.slice().reverse().forEach(d => {
+            if(d.type === 'income') totalInc += d.amount; else totalExp += d.amount;
+            dTable.innerHTML += `<tr><td>${d.date}</td><td>${d.desc}</td><td style="color:${d.type==='income'?'green':'red'}">${d.type==='income'?'آمدنی':'خرچہ'}</td><td>${d.amount}</td><td><button onclick="deleteDiary(${d.id})" style="border:none; background:none; color:red;">X</button></td></tr>`;
+        });
+        document.getElementById('totalIncomeText').innerText = totalInc;
+        document.getElementById('totalExpenseText').innerText = totalExp;
+    }
+
+    function deleteCustomer(id) { if(confirm('ڈیٹا حذف کریں؟')) { customers = customers.filter(c => c.id !== id); saveData(); } }
+    function deleteDiary(id) { diary = diary.filter(d => d.id !== id); saveData(); }
+    function clearForm() { document.querySelectorAll('.form-group input').forEach(i => i.value = ''); document.getElementById('diaryDate').valueAsDate = new Date(); }
+    
+    document.getElementById('diaryDate').valueAsDate = new Date();
+    renderAll();
+</script>
+
+</body>
+</html>
